@@ -10,33 +10,130 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as FoyersRouteImport } from './routes/foyers'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedCreerFoyerRouteImport } from './routes/_authenticated/creer-foyer'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as FoyersIndexRouteImport } from './routes/foyers.index'
+import { Route as FoyersIdRouteImport } from './routes/foyers.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoyersRoute = FoyersRouteImport.update({
+  id: '/foyers',
+  path: '/foyers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCreerFoyerRoute = AuthenticatedCreerFoyerRouteImport.update({
+  id: '/creer-foyer',
+  path: '/creer-foyer',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const FoyersIndexRoute = FoyersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FoyersRoute,
+} as any)
+const FoyersIdRoute = FoyersIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => FoyersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/foyers': typeof FoyersRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
+  '/creer-foyer': typeof AuthenticatedCreerFoyerRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/foyers/$id': typeof FoyersIdRoute
+  '/foyers/': typeof FoyersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/creer-foyer': typeof AuthenticatedCreerFoyerRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/foyers/$id': typeof FoyersIdRoute
+  '/foyers': typeof FoyersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/foyers': typeof FoyersRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/creer-foyer': typeof AuthenticatedCreerFoyerRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/foyers/$id': typeof FoyersIdRoute
+  '/foyers/': typeof FoyersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/foyers'
+    | '/reset-password'
+    | '/creer-foyer'
+    | '/dashboard'
+    | '/foyers/$id'
+    | '/foyers/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/creer-foyer'
+    | '/dashboard'
+    | '/foyers/$id'
+    | '/foyers'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/foyers'
+    | '/reset-password'
+    | '/_authenticated/creer-foyer'
+    | '/_authenticated/dashboard'
+    | '/foyers/$id'
+    | '/foyers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  FoyersRoute: typeof FoyersRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +145,97 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foyers': {
+      id: '/foyers'
+      path: '/foyers'
+      fullPath: '/foyers'
+      preLoaderRoute: typeof FoyersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/creer-foyer': {
+      id: '/_authenticated/creer-foyer'
+      path: '/creer-foyer'
+      fullPath: '/creer-foyer'
+      preLoaderRoute: typeof AuthenticatedCreerFoyerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/foyers/': {
+      id: '/foyers/'
+      path: '/'
+      fullPath: '/foyers/'
+      preLoaderRoute: typeof FoyersIndexRouteImport
+      parentRoute: typeof FoyersRoute
+    }
+    '/foyers/$id': {
+      id: '/foyers/$id'
+      path: '/$id'
+      fullPath: '/foyers/$id'
+      preLoaderRoute: typeof FoyersIdRouteImport
+      parentRoute: typeof FoyersRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCreerFoyerRoute: typeof AuthenticatedCreerFoyerRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCreerFoyerRoute: AuthenticatedCreerFoyerRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface FoyersRouteChildren {
+  FoyersIdRoute: typeof FoyersIdRoute
+  FoyersIndexRoute: typeof FoyersIndexRoute
+}
+
+const FoyersRouteChildren: FoyersRouteChildren = {
+  FoyersIdRoute: FoyersIdRoute,
+  FoyersIndexRoute: FoyersIndexRoute,
+}
+
+const FoyersRouteWithChildren =
+  FoyersRoute._addFileChildren(FoyersRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  FoyersRoute: FoyersRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,23 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { ArrowRight, ArrowUpRight, Globe2, House, UsersRound, Sprout, MapPin, Wheat, HeartHandshake, ShieldCheck } from 'lucide-react';
+import { publicQuery } from '@/lib/community-queries';
+import { pageHead } from '@/lib/metadata';
+import { Button } from '@/components/ui/button';
+import { FoyerCard } from '@/components/community/foyer-card';
+import photo from '@/assets/community.asset.json';
+export const Route=createFileRoute('/')({head:()=>pageHead('La communauté','Les foyers des Moissonneurs : fraternité, entraide et initiatives. Trouvez votre foyer et rejoignez la communauté.'),loader:({context})=>context.queryClient.ensureQueryData(publicQuery),component:Index});
+function Index(){const {data}=useSuspenseQuery(publicQuery);return <><div className="page-heading"><div><div className="eyebrow"><span className="tiny-dot"/> UNIS PAR LA FRATERNITÉ</div><h1>Bienvenue chez les Moissonneurs.</h1><p>Un foyer près de vous. Une communauté à vos côtés.</p></div><Button asChild variant="outline"><Link to="/foyers"><MapPin/>Trouver un foyer</Link></Button></div><section className="welcome-banner"><img src={photo.url} alt="Illustration de fraternité : une rencontre communautaire en Côte d’Ivoire"/><div className="welcome-overlay"/><div className="welcome-content"><span className="banner-label"><Wheat size={15}/> MOISSONNEUR CONNECT</span><h2>Ensemble, cultivons<br/>notre abondance.</h2><p>Des liens qui nous unissent.<br/>Des initiatives qui nous font grandir.</p><Button asChild variant="harvest"><Link to="/auth">Je rejoins la communauté <ArrowUpRight/></Link></Button></div><span className="photo-caption">Illustration de la vie fraternelle</span></section><div className="stats-grid">{[{label:'Pays représenté',value:data.stats.countries,icon:Globe2,note:'Un réseau sans frontières'},{label:'Foyer ouvert',value:data.stats.foyers,icon:House,note:`Dont ${data.stats.demo_foyers} foyer de démonstration`},{label:'Membres inscrits',value:data.stats.members,icon:UsersRound,note:'Une fraternité qui grandit'}].map(({label,value,icon:Icon,note})=><article className="stat-item" key={label}><div className="stat-top"><span>{label}</span><Icon size={19}/></div><strong>{value.toLocaleString('fr-FR')}</strong><span className="stat-note">{note}</span></article>)}</div><div className="overview-grid"><section><div className="section-heading"><div><span className="eyebrow">LA FRATERNITÉ COMMENCE PRÈS DE VOUS</span><h2>Nos foyers, nos racines.</h2></div><Button asChild variant="link"><Link to="/foyers">Tous les foyers <ArrowRight/></Link></Button></div><div className="home-foyers">{data.foyers.slice(0,2).map(foyer=><FoyerCard key={foyer.id} foyer={foyer}/>)}<div className="create-foyer-callout"><span className="callout-icon"><Sprout/></span><h3>Et si le prochain foyer<br/>était le vôtre ?</h3><p>Faites grandir la fraternité dans votre quartier ou votre village.</p><Button asChild variant="outline"><Link to="/creer-foyer">Proposer un foyer <ArrowUpRight/></Link></Button></div></div></section><aside className="right-column"><div className="section-heading"><div><span className="eyebrow">NOTRE FIL CONDUCTEUR</span><h2>L’esprit Moissonneur</h2></div></div><div className="values-panel"><span className="month-label">UNE COMMUNAUTÉ, UNE MÊME VISION</span><h3>Ne jamais<br/>marcher seul.</h3><p>La fraternité se vit au quotidien, dans nos engagements et nos actions.</p><div className="value-line"><HeartHandshake/><div><strong>Entraide & solidarité</strong><span>Avancer les uns avec les autres</span></div></div><div className="value-line"><Sprout/><div><strong>Initiative & développement</strong><span>Faire éclore nos talents</span></div></div><div className="value-line"><ShieldCheck/><div><strong>Discipline & engagement</strong><span>Bâtir une communauté durable</span></div></div><Button asChild variant="link"><Link to="/aide">Découvrir notre communauté <ArrowRight/></Link></Button></div></aside></div><section className="foundation-strip"><span className="foundation-icon"><Wheat/></span><div><strong>Un ancrage local. Une ambition internationale.</strong><p>Quartier, village, ville, région, pays : chaque foyer fait grandir le même mouvement.</p></div><a href="https://academiedesmoissonneurs.org" target="_blank" rel="noreferrer" className="institution-link">Institut Moisson <ArrowUpRight size={17}/></a></section></>}

@@ -1,0 +1,11 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { Search, Plus } from 'lucide-react';
+import { publicQuery } from '@/lib/community-queries';
+import { pageHead } from '@/lib/metadata';
+import { FoyerCard } from '@/components/community/foyer-card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+export const Route=createFileRoute('/foyers/')({head:()=>pageHead('Les foyers','Découvrez les foyers des Moissonneurs et demandez à rejoindre votre communauté locale.'),loader:({context})=>context.queryClient.ensureQueryData(publicQuery),component:Foyers});
+function Foyers(){const {data}=useSuspenseQuery(publicQuery);const [search,setSearch]=useState('');const [country,setCountry]=useState('');const foyers=data.foyers.filter(f=>(!country||f.country_id===country)&&`${f.name} ${f.cities?.name} ${f.localities?.name}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()));return <><div className="page-heading"><div><span className="eyebrow">UN FOYER, UNE FAMILLE</span><h1>Les foyers des Moissonneurs</h1><p>Retrouvez la fraternité près de chez vous.</p></div><Button asChild><Link to="/creer-foyer"><Plus/>Proposer un foyer</Link></Button></div><div className="filter-bar"><div className="search-field"><Search size={18}/><Input aria-label="Rechercher un foyer" placeholder="Rechercher une ville, un quartier, un foyer…" value={search} onChange={e=>setSearch(e.target.value)}/></div><select aria-label="Filtrer par pays" value={country} onChange={e=>setCountry(e.target.value)}><option value="">Tous les pays</option>{data.countries.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select><span>{foyers.length} résultat{foyers.length>1?'s':''}</span></div><div className="directory-grid">{foyers.map(f=><FoyerCard key={f.id} foyer={f}/>)}</div>{foyers.length===0&&<div className="empty-state"><h3>Aucun foyer trouvé</h3><p>Essayez une autre recherche ou proposez la création de votre foyer.</p></div>}<p className="fine-print">Le foyer pilote est une donnée de démonstration. Aucun membre ni responsable fictif n’a été créé.</p></>}

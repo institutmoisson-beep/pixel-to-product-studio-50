@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796242429134,
+      "tag": "0000_phase_one_community_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796242658861,
+      "tag": "0001_secure_bootstrap_and_account_controls",
+      "breakpoints": true
+    }
+  ]
+}
