@@ -15,6 +15,13 @@
       "when": 1796242658861,
       "tag": "0001_secure_bootstrap_and_account_controls",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796285084891,
+      "tag": "0002_private_avatars_and_signup_foyer",
+      "breakpoints": true
     }
   ]
 }

@@ -35,8 +35,11 @@ export const memberFoundation = createServerFn({ method: 'POST' }).middleware([r
     db.from('foyer_members').select('*,foyers(name)').order('joined_at',{ ascending:false }).limit(100),
     db.from('foyers').select('*,countries(name),regions(name),cities(name),localities(name)').order('created_at',{ ascending:false }).limit(100),
     db.from('user_roles').select('*').eq('user_id',context.userId).limit(10),
+    db.rpc('scoped_stats'),
+    db.from('foyer_members').select('id',{count:'exact',head:true}).eq('user_id',context.userId),
+    db.from('membership_requests').select('id',{count:'exact',head:true}).eq('user_id',context.userId).eq('status','pending'),
   ]);
   for (const result of results) if (result.error) throw new Error(result.error.message);
-  const [profile,requests,creations,assignments,members,foyers,roles] = results;
-  return { userId:context.userId, profile:profile?.data, requests:requests?.data ?? [], creations:creations?.data ?? [], assignments:assignments?.data ?? [], members:members?.data ?? [], foyers:foyers?.data ?? [], roles:roles?.data ?? [] };
+  const [profile,requests,creations,assignments,members,foyers,roles,stats,membershipCount,requestCount] = results;
+  return { userId:context.userId, profile:profile?.data, requests:requests?.data ?? [], creations:creations?.data ?? [], assignments:assignments?.data ?? [], members:members?.data ?? [], foyers:foyers?.data ?? [], roles:roles?.data ?? [], stats:stats?.data as {foyers:number;requests:number;creations:number}, membershipCount:membershipCount?.count ?? 0, requestCount:requestCount?.count ?? 0 };
 });

@@ -630,6 +630,7 @@ export type Database = {
         Returns: undefined
       }
       revoke_responsibility: { Args: { _id: string }; Returns: undefined }
+      scoped_stats: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       app_role: "international" | "national" | "regional" | "local" | "member"
