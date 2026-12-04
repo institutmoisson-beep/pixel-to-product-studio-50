@@ -20,10 +20,24 @@ export const publicFoundation = createServerFn({ method: 'GET' }).handler(async 
     db.from('regions').select('*').order('name').limit(500),
     db.from('cities').select('*').order('name').limit(500),
     db.from('localities').select('*').order('name').limit(500),
+    db.rpc('public_foyer_summaries'),
+    db.from('annual_themes').select('*').order('year', { ascending: false }).order('month', { ascending: true }).limit(48),
+    db.from('theme_resources').select('*').order('created_at', { ascending: false }).limit(200),
   ]);
   for (const result of results) if (result.error) throw new Error(result.error.message);
-  const [foyers, stats, countries, regions, cities, localities] = results;
-  return { foyers: foyers?.data ?? [], stats: stats?.data as { countries: number; foyers: number; members: number; demo_foyers: number }, countries: countries?.data ?? [], regions: regions?.data ?? [], cities: cities?.data ?? [], localities: localities?.data ?? [] };
+  const [foyers, stats, countries, regions, cities, localities, summaries, themes, themeResources] = results;
+  return { foyers: foyers?.data ?? [], stats: stats?.data as { countries: number; foyers: number; members: number; demo_foyers: number }, countries: countries?.data ?? [], regions: regions?.data ?? [], cities: cities?.data ?? [], localities: localities?.data ?? [], summaries: summaries?.data ?? [], themes: themes?.data ?? [], themeResources: themeResources?.data ?? [] };
+});
+export const phaseTwoMemberData = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const db = context.supabase;
+  const results = await Promise.all([
+    db.from('meetings').select('*,foyers(name,country_id,region_id),annual_themes(month,title)').order('meeting_date', { ascending: false }).limit(200),
+    db.from('meeting_reports').select('*,foyers(name),meetings(title,meeting_date,facilitator_name,location)').order('created_at', { ascending: false }).limit(200),
+    db.from('meeting_attendance').select('*').order('recorded_at', { ascending: false }).limit(500),
+  ]);
+  for (const result of results) if (result.error) throw new Error(result.error.message);
+  const [meetings, reports, attendance] = results;
+  return { meetings: meetings?.data ?? [], reports: reports?.data ?? [], attendance: attendance?.data ?? [] };
 });
 export const memberFoundation = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const db = context.supabase;

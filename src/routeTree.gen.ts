@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AideRouteImport } from './routes/aide'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CalendrierRouteImport } from './routes/calendrier'
+import { Route as CarteRouteImport } from './routes/carte'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as FoyersRouteImport } from './routes/foyers'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -41,6 +43,16 @@ const AideRoute = AideRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendrierRoute = CalendrierRouteImport.update({
+  id: '/calendrier',
+  path: '/calendrier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarteRoute = CarteRouteImport.update({
+  id: '/carte',
+  path: '/carte',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
@@ -99,6 +111,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aide': typeof AideRoute
   '/auth': typeof AuthRoute
+  '/calendrier': typeof CalendrierRoute
+  '/carte': typeof CarteRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/foyers': typeof FoyersRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
@@ -114,6 +128,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aide': typeof AideRoute
   '/auth': typeof AuthRoute
+  '/calendrier': typeof CalendrierRoute
+  '/carte': typeof CarteRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/reset-password': typeof ResetPasswordRoute
   '/administration': typeof AuthenticatedAdministrationRoute
@@ -130,6 +146,8 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/aide': typeof AideRoute
   '/auth': typeof AuthRoute
+  '/calendrier': typeof CalendrierRoute
+  '/carte': typeof CarteRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/foyers': typeof FoyersRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
@@ -147,6 +165,8 @@ export interface FileRouteTypes {
     | '/'
     | '/aide'
     | '/auth'
+    | '/calendrier'
+    | '/carte'
     | '/confidentialite'
     | '/foyers'
     | '/reset-password'
@@ -162,6 +182,8 @@ export interface FileRouteTypes {
     | '/'
     | '/aide'
     | '/auth'
+    | '/calendrier'
+    | '/carte'
     | '/confidentialite'
     | '/reset-password'
     | '/administration'
@@ -177,6 +199,8 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/aide'
     | '/auth'
+    | '/calendrier'
+    | '/carte'
     | '/confidentialite'
     | '/foyers'
     | '/reset-password'
@@ -194,6 +218,8 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AideRoute: typeof AideRoute
   AuthRoute: typeof AuthRoute
+  CalendrierRoute: typeof CalendrierRoute
+  CarteRoute: typeof CarteRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   FoyersRoute: typeof FoyersRouteWithChildren
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -227,6 +253,20 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendrier': {
+      id: '/calendrier'
+      path: '/calendrier'
+      fullPath: '/calendrier'
+      preLoaderRoute: typeof CalendrierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carte': {
+      id: '/carte'
+      path: '/carte'
+      fullPath: '/carte'
+      preLoaderRoute: typeof CarteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/confidentialite': {
@@ -339,6 +379,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AideRoute: AideRoute,
   AuthRoute: AuthRoute,
+  CalendrierRoute: CalendrierRoute,
+  CarteRoute: CarteRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
   FoyersRoute: FoyersRouteWithChildren,
   ResetPasswordRoute: ResetPasswordRoute,

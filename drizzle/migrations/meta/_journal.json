@@ -22,6 +22,20 @@
       "when": 1796285084891,
       "tag": "0002_private_avatars_and_signup_foyer",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796385422265,
+      "tag": "0003_phase_two_map_meetings_calendar_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796385437365,
+      "tag": "0004_phase_two_indexes",
+      "breakpoints": true
     }
   ]
 }

@@ -44,6 +44,55 @@ export type Database = {
           },
         ]
       }
+      annual_themes: {
+        Row: {
+          created_at: string
+          discussion_questions: string
+          exercises: string
+          id: string
+          month: number
+          objectives: string
+          practical_actions: string
+          presentation: string
+          review_summary: string
+          title: string
+          updated_at: string
+          updated_by: string | null
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          discussion_questions?: string
+          exercises?: string
+          id?: string
+          month: number
+          objectives?: string
+          practical_actions?: string
+          presentation?: string
+          review_summary?: string
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+          year?: number
+        }
+        Update: {
+          created_at?: string
+          discussion_questions?: string
+          exercises?: string
+          id?: string
+          month?: number
+          objectives?: string
+          practical_actions?: string
+          presentation?: string
+          review_summary?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+          year?: number
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           action: string
@@ -386,6 +435,186 @@ export type Database = {
           },
         ]
       }
+      meeting_attendance: {
+        Row: {
+          attendee_type: string
+          guest_name: string
+          id: string
+          meeting_id: string
+          recorded_at: string
+          status: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attendee_type?: string
+          guest_name?: string
+          id?: string
+          meeting_id: string
+          recorded_at?: string
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          attendee_type?: string
+          guest_name?: string
+          id?: string
+          meeting_id?: string
+          recorded_at?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meeting_attendance_meeting_id_fkey"
+            columns: ["meeting_id"]
+            isOneToOne: false
+            referencedRelation: "meetings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "meeting_attendance_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      meeting_reports: {
+        Row: {
+          action_items: string
+          author_id: string | null
+          commitments_followup: string
+          created_at: string
+          decisions: string
+          foyer_id: string
+          guests_count: number
+          id: string
+          meeting_id: string
+          present_members_count: number
+          summary: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          action_items?: string
+          author_id?: string | null
+          commitments_followup?: string
+          created_at?: string
+          decisions?: string
+          foyer_id: string
+          guests_count?: number
+          id?: string
+          meeting_id: string
+          present_members_count?: number
+          summary?: string
+          updated_at?: string
+        }
+        Update: {
+          action_items?: string
+          author_id?: string | null
+          commitments_followup?: string
+          created_at?: string
+          decisions?: string
+          foyer_id?: string
+          guests_count?: number
+          id?: string
+          meeting_id?: string
+          present_members_count?: number
+          summary?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meeting_reports_foyer_id_fkey"
+            columns: ["foyer_id"]
+            isOneToOne: false
+            referencedRelation: "foyers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "meeting_reports_meeting_id_fkey"
+            columns: ["meeting_id"]
+            isOneToOne: true
+            referencedRelation: "meetings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      meetings: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          facilitator_name: string
+          foyer_id: string
+          guests_count: number
+          id: string
+          location: string
+          meeting_date: string
+          status: string
+          step_commitments: string
+          step_solidarity: string
+          step_theme: string
+          step_welcome: string
+          theme_id: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          facilitator_name?: string
+          foyer_id: string
+          guests_count?: number
+          id?: string
+          location?: string
+          meeting_date: string
+          status?: string
+          step_commitments?: string
+          step_solidarity?: string
+          step_theme?: string
+          step_welcome?: string
+          theme_id?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          facilitator_name?: string
+          foyer_id?: string
+          guests_count?: number
+          id?: string
+          location?: string
+          meeting_date?: string
+          status?: string
+          step_commitments?: string
+          step_solidarity?: string
+          step_theme?: string
+          step_welcome?: string
+          theme_id?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meetings_foyer_id_fkey"
+            columns: ["foyer_id"]
+            isOneToOne: false
+            referencedRelation: "foyers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "meetings_theme_id_fkey"
+            columns: ["theme_id"]
+            isOneToOne: false
+            referencedRelation: "annual_themes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       membership_requests: {
         Row: {
           created_at: string
@@ -574,6 +803,48 @@ export type Database = {
           },
         ]
       }
+      theme_resources: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          resource_type: string
+          summary: string
+          theme_id: string
+          title: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          resource_type?: string
+          summary?: string
+          theme_id: string
+          title: string
+          url?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          resource_type?: string
+          summary?: string
+          theme_id?: string
+          title?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "theme_resources_theme_id_fkey"
+            columns: ["theme_id"]
+            isOneToOne: false
+            referencedRelation: "annual_themes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -609,17 +880,36 @@ export type Database = {
         Returns: undefined
       }
       can_manage_foyer: { Args: { _foyer_id: string }; Returns: boolean }
+      can_manage_meeting: { Args: { _meeting_id: string }; Returns: boolean }
       can_review_creation: {
         Args: { _country: string; _region: string }
         Returns: boolean
       }
       community_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      foyer_member_roster: {
+        Args: { _foyer_id: string }
+        Returns: {
+          first_name: string
+          last_name: string
+          user_id: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      is_foyer_member: { Args: { _foyer_id: string }; Returns: boolean }
+      public_foyer_summaries: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          foyer_id: string
+          member_count: number
+          next_meeting_date: string
+          next_meeting_title: string
+        }[]
       }
       review_foyer_creation: {
         Args: { _approve: boolean; _id: string; _reason?: string }
