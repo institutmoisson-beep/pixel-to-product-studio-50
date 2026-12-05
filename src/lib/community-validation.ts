@@ -12,14 +12,25 @@ export const officialProgramSteps=[
   { key: 'step_commitments', number: 4, title: 'Engagements et clôture fraternelle' },
 ] as const;
 export const meetingStatusLabels:Record<string,string>={scheduled:'Programmée',completed:'Réalisée',cancelled:'Annulée'};
+export const attendanceStatusLabels:Record<string,string>={present:'Présent',absent:'Absent',excused:'Absence excusée'};
 export const resourceTypeLabels:Record<string,string>={guide:'Guide',document:'Document',video:'Vidéo',exercise:'Exercice',reference:'Référence'};
 export const meetingSchema=z.object({
   foyer_id:z.string().uuid('Choisissez un foyer.'),
   title:z.string().trim().min(3,'Le titre de la rencontre est obligatoire.').max(200),
-  meeting_date:z.string().min(1,'La date et l’heure sont obligatoires.'),
+  meeting_date:z.string().min(1,'La date et l’heure sont obligatoires.').refine((value)=>!Number.isNaN(Date.parse(value)),'La date de la rencontre est invalide.'),
+  theme_id:z.union([z.string().uuid(),z.literal('')]).default(''),
   location:z.string().trim().max(300),
   facilitator_name:z.string().trim().max(160),
+  status:z.enum(['scheduled','completed','cancelled']).default('scheduled'),
   guests_count:z.coerce.number().int().min(0,'Le nombre d’invités ne peut pas être négatif.').max(5000),
+  step_welcome:z.string().trim().max(4000).default(''),
+  step_theme:z.string().trim().max(4000).default(''),
+  step_solidarity:z.string().trim().max(4000).default(''),
+  step_commitments:z.string().trim().max(4000).default(''),
+});
+export const attendanceSchema=z.object({
+  status:z.enum(['present','absent','excused']),
+  guest_name:z.string().trim().max(160).default(''),
 });
 export const reportSchema=z.object({
   summary:z.string().trim().min(10,'Rédigez un compte rendu d’au moins 10 caractères.').max(6000),

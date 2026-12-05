@@ -23,6 +23,8 @@ import { Route as AuthenticatedCreerFoyerRouteImport } from './routes/_authentic
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as AuthenticatedRapportsRouteImport } from './routes/_authenticated/rapports'
+import { Route as AuthenticatedRencontresRouteImport } from './routes/_authenticated/rencontres'
 import { Route as FoyersIndexRouteImport } from './routes/foyers.index'
 import { Route as FoyersIdRouteImport } from './routes/foyers.$id'
 
@@ -96,6 +98,16 @@ const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedRapportsRoute = AuthenticatedRapportsRouteImport.update({
+  id: '/rapports',
+  path: '/rapports',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRencontresRoute = AuthenticatedRencontresRouteImport.update({
+  id: '/rencontres',
+  path: '/rencontres',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const FoyersIndexRoute = FoyersIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -121,6 +133,8 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/rapports': typeof AuthenticatedRapportsRoute
+  '/rencontres': typeof AuthenticatedRencontresRoute
   '/foyers/$id': typeof FoyersIdRoute
   '/foyers/': typeof FoyersIndexRoute
 }
@@ -137,6 +151,8 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/rapports': typeof AuthenticatedRapportsRoute
+  '/rencontres': typeof AuthenticatedRencontresRoute
   '/foyers/$id': typeof FoyersIdRoute
   '/foyers': typeof FoyersIndexRoute
 }
@@ -156,6 +172,8 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/journal': typeof AuthenticatedJournalRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/_authenticated/rapports': typeof AuthenticatedRapportsRoute
+  '/_authenticated/rencontres': typeof AuthenticatedRencontresRoute
   '/foyers/$id': typeof FoyersIdRoute
   '/foyers/': typeof FoyersIndexRoute
 }
@@ -175,6 +193,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/journal'
     | '/profil'
+    | '/rapports'
+    | '/rencontres'
     | '/foyers/$id'
     | '/foyers/'
   fileRoutesByTo: FileRoutesByTo
@@ -191,6 +211,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/journal'
     | '/profil'
+    | '/rapports'
+    | '/rencontres'
     | '/foyers/$id'
     | '/foyers'
   id:
@@ -209,6 +231,8 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/journal'
     | '/_authenticated/profil'
+    | '/_authenticated/rapports'
+    | '/_authenticated/rencontres'
     | '/foyers/$id'
     | '/foyers/'
   fileRoutesById: FileRoutesById
@@ -325,6 +349,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/rapports': {
+      id: '/_authenticated/rapports'
+      path: '/rapports'
+      fullPath: '/rapports'
+      preLoaderRoute: typeof AuthenticatedRapportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/rencontres': {
+      id: '/_authenticated/rencontres'
+      path: '/rencontres'
+      fullPath: '/rencontres'
+      preLoaderRoute: typeof AuthenticatedRencontresRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/foyers/': {
       id: '/foyers/'
       path: '/'
@@ -348,6 +386,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedRapportsRoute: typeof AuthenticatedRapportsRoute
+  AuthenticatedRencontresRoute: typeof AuthenticatedRencontresRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -356,6 +396,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedJournalRoute: AuthenticatedJournalRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedRapportsRoute: AuthenticatedRapportsRoute,
+  AuthenticatedRencontresRoute: AuthenticatedRencontresRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
