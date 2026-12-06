@@ -36,6 +36,20 @@
       "when": 1796385437365,
       "tag": "0004_phase_two_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796558410106,
+      "tag": "0005_phase3_solidarity_opportunities_projects",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796558421732,
+      "tag": "0006_phase3_foyer_indexes",
+      "breakpoints": true
     }
   ]
 }

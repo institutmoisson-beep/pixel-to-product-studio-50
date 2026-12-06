@@ -615,6 +615,63 @@ export type Database = {
           },
         ]
       }
+      member_skills: {
+        Row: {
+          availability: string
+          category: string
+          city: string
+          country: string
+          created_at: string
+          description: string
+          display_name: string
+          foyer_id: string | null
+          headline: string
+          id: string
+          is_active: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          availability?: string
+          category: string
+          city?: string
+          country?: string
+          created_at?: string
+          description?: string
+          display_name: string
+          foyer_id?: string | null
+          headline: string
+          id?: string
+          is_active?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          availability?: string
+          category?: string
+          city?: string
+          country?: string
+          created_at?: string
+          description?: string
+          display_name?: string
+          foyer_id?: string | null
+          headline?: string
+          id?: string
+          is_active?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_skills_foyer_id_fkey"
+            columns: ["foyer_id"]
+            isOneToOne: false
+            referencedRelation: "foyers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       membership_requests: {
         Row: {
           created_at: string
@@ -660,6 +717,117 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      opportunities: {
+        Row: {
+          application_instructions: string
+          author_id: string
+          author_name: string
+          category: string
+          city: string
+          country: string
+          created_at: string
+          deadline: string | null
+          description: string
+          foyer_id: string | null
+          id: string
+          moderated_at: string | null
+          moderated_by: string | null
+          moderation_note: string
+          moderation_status: string
+          opportunity_type: string
+          organization: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_instructions?: string
+          author_id: string
+          author_name?: string
+          category: string
+          city?: string
+          country?: string
+          created_at?: string
+          deadline?: string | null
+          description: string
+          foyer_id?: string | null
+          id?: string
+          moderated_at?: string | null
+          moderated_by?: string | null
+          moderation_note?: string
+          moderation_status?: string
+          opportunity_type: string
+          organization?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          application_instructions?: string
+          author_id?: string
+          author_name?: string
+          category?: string
+          city?: string
+          country?: string
+          created_at?: string
+          deadline?: string | null
+          description?: string
+          foyer_id?: string | null
+          id?: string
+          moderated_at?: string | null
+          moderated_by?: string | null
+          moderation_note?: string
+          moderation_status?: string
+          opportunity_type?: string
+          organization?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "opportunities_foyer_id_fkey"
+            columns: ["foyer_id"]
+            isOneToOne: false
+            referencedRelation: "foyers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      opportunity_reports: {
+        Row: {
+          created_at: string
+          id: string
+          opportunity_id: string
+          reason: string
+          reporter_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          opportunity_id: string
+          reason: string
+          reporter_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          opportunity_id?: string
+          reason?: string
+          reporter_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "opportunity_reports_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "opportunities"
             referencedColumns: ["id"]
           },
         ]
@@ -776,6 +944,174 @@ export type Database = {
         }
         Relationships: []
       }
+      project_documents: {
+        Row: {
+          created_at: string
+          doc_type: string
+          id: string
+          notes: string
+          project_id: string
+          title: string
+          uploaded_by: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          doc_type?: string
+          id?: string
+          notes?: string
+          project_id: string
+          title: string
+          uploaded_by: string
+          url?: string
+        }
+        Update: {
+          created_at?: string
+          doc_type?: string
+          id?: string
+          notes?: string
+          project_id?: string
+          title?: string
+          uploaded_by?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_documents_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      project_updates: {
+        Row: {
+          author_id: string
+          author_name: string
+          content: string
+          created_at: string
+          id: string
+          indicator_progress: string
+          project_id: string
+          status_snapshot: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          author_name?: string
+          content: string
+          created_at?: string
+          id?: string
+          indicator_progress?: string
+          project_id: string
+          status_snapshot?: string | null
+          title: string
+        }
+        Update: {
+          author_id?: string
+          author_name?: string
+          content?: string
+          created_at?: string
+          id?: string
+          indicator_progress?: string
+          project_id?: string
+          status_snapshot?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_updates_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      projects: {
+        Row: {
+          activities: string
+          beneficiaries: string
+          created_at: string
+          expected_results: string
+          final_report: string
+          foyer_id: string
+          id: string
+          indicators: string
+          leader_name: string
+          name: string
+          needed_skills: string
+          objectives: string
+          owner_id: string
+          partners: string
+          presentation: string
+          problem_statement: string
+          proposed_solution: string
+          required_resources: string
+          status: string
+          timeline: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          activities?: string
+          beneficiaries?: string
+          created_at?: string
+          expected_results?: string
+          final_report?: string
+          foyer_id: string
+          id?: string
+          indicators?: string
+          leader_name?: string
+          name: string
+          needed_skills?: string
+          objectives?: string
+          owner_id: string
+          partners?: string
+          presentation: string
+          problem_statement?: string
+          proposed_solution?: string
+          required_resources?: string
+          status?: string
+          timeline?: string
+          updated_at?: string
+        }
+        Update: {
+          activities?: string
+          beneficiaries?: string
+          created_at?: string
+          expected_results?: string
+          final_report?: string
+          foyer_id?: string
+          id?: string
+          indicators?: string
+          leader_name?: string
+          name?: string
+          needed_skills?: string
+          objectives?: string
+          owner_id?: string
+          partners?: string
+          presentation?: string
+          problem_statement?: string
+          proposed_solution?: string
+          required_resources?: string
+          status?: string
+          timeline?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "projects_foyer_id_fkey"
+            columns: ["foyer_id"]
+            isOneToOne: false
+            referencedRelation: "foyers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       regions: {
         Row: {
           country_id: string
@@ -799,6 +1135,175 @@ export type Database = {
             columns: ["country_id"]
             isOneToOne: false
             referencedRelation: "countries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      solidarity_followups: {
+        Row: {
+          author_id: string
+          author_name: string
+          created_at: string
+          id: string
+          is_confidential: boolean
+          note: string
+          request_id: string
+          status_after: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          author_name?: string
+          created_at?: string
+          id?: string
+          is_confidential?: boolean
+          note: string
+          request_id: string
+          status_after?: string | null
+        }
+        Update: {
+          author_id?: string
+          author_name?: string
+          created_at?: string
+          id?: string
+          is_confidential?: boolean
+          note?: string
+          request_id?: string
+          status_after?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solidarity_followups_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "solidarity_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      solidarity_offers: {
+        Row: {
+          city: string
+          country: string
+          created_at: string
+          description: string
+          foyer_id: string | null
+          id: string
+          offer_type: string
+          provider_id: string
+          provider_name: string
+          request_id: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          city?: string
+          country?: string
+          created_at?: string
+          description: string
+          foyer_id?: string | null
+          id?: string
+          offer_type: string
+          provider_id: string
+          provider_name?: string
+          request_id?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          city?: string
+          country?: string
+          created_at?: string
+          description?: string
+          foyer_id?: string | null
+          id?: string
+          offer_type?: string
+          provider_id?: string
+          provider_name?: string
+          request_id?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solidarity_offers_foyer_id_fkey"
+            columns: ["foyer_id"]
+            isOneToOne: false
+            referencedRelation: "foyers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solidarity_offers_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "solidarity_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      solidarity_requests: {
+        Row: {
+          allow_public_identity: boolean
+          beneficiary_label: string
+          category: string
+          city: string
+          coordinator_id: string | null
+          coordinator_name: string
+          country: string
+          created_at: string
+          description: string
+          foyer_id: string | null
+          id: string
+          requester_id: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          allow_public_identity?: boolean
+          beneficiary_label?: string
+          category: string
+          city?: string
+          coordinator_id?: string | null
+          coordinator_name?: string
+          country?: string
+          created_at?: string
+          description: string
+          foyer_id?: string | null
+          id?: string
+          requester_id: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          allow_public_identity?: boolean
+          beneficiary_label?: string
+          category?: string
+          city?: string
+          coordinator_id?: string | null
+          coordinator_name?: string
+          country?: string
+          created_at?: string
+          description?: string
+          foyer_id?: string | null
+          id?: string
+          requester_id?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solidarity_requests_foyer_id_fkey"
+            columns: ["foyer_id"]
+            isOneToOne: false
+            referencedRelation: "foyers"
             referencedColumns: ["id"]
           },
         ]
@@ -881,6 +1386,11 @@ export type Database = {
       }
       can_manage_foyer: { Args: { _foyer_id: string }; Returns: boolean }
       can_manage_meeting: { Args: { _meeting_id: string }; Returns: boolean }
+      can_manage_project: { Args: { _project_id: string }; Returns: boolean }
+      can_manage_solidarity_request: {
+        Args: { _request_id: string }
+        Returns: boolean
+      }
       can_review_creation: {
         Args: { _country: string; _region: string }
         Returns: boolean
@@ -901,6 +1411,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_any_coordinator: { Args: { _user_id: string }; Returns: boolean }
       is_foyer_member: { Args: { _foyer_id: string }; Returns: boolean }
       public_foyer_summaries: {
         Args: Record<PropertyKey, never>

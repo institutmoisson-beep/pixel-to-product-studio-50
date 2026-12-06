@@ -39,6 +39,33 @@ export const phaseTwoMemberData = createServerFn({ method: 'POST' }).middleware(
   const [meetings, reports, attendance] = results;
   return { meetings: meetings?.data ?? [], reports: reports?.data ?? [], attendance: attendance?.data ?? [] };
 });
+export const phaseThreeMemberData = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const db = context.supabase;
+  const results = await Promise.all([
+    db.from('solidarity_requests').select('*,foyers(name)').order('created_at', { ascending: false }).limit(200),
+    db.from('solidarity_offers').select('*,foyers(name)').order('created_at', { ascending: false }).limit(200),
+    db.from('solidarity_followups').select('*').order('created_at', { ascending: false }).limit(300),
+    db.from('member_skills').select('*,foyers(name)').order('created_at', { ascending: false }).limit(300),
+    db.from('opportunities').select('*,foyers(name)').order('created_at', { ascending: false }).limit(300),
+    db.from('opportunity_reports').select('*').order('created_at', { ascending: false }).limit(200),
+    db.from('projects').select('*,foyers(name)').order('updated_at', { ascending: false }).limit(200),
+    db.from('project_updates').select('*').order('created_at', { ascending: false }).limit(400),
+    db.from('project_documents').select('*').order('created_at', { ascending: false }).limit(400),
+  ]);
+  for (const result of results) if (result.error) throw new Error(result.error.message);
+  const [solidarityRequests, solidarityOffers, solidarityFollowups, memberSkills, opportunities, opportunityReports, projects, projectUpdates, projectDocuments] = results;
+  return {
+    solidarityRequests: solidarityRequests?.data ?? [],
+    solidarityOffers: solidarityOffers?.data ?? [],
+    solidarityFollowups: solidarityFollowups?.data ?? [],
+    memberSkills: memberSkills?.data ?? [],
+    opportunities: opportunities?.data ?? [],
+    opportunityReports: opportunityReports?.data ?? [],
+    projects: projects?.data ?? [],
+    projectUpdates: projectUpdates?.data ?? [],
+    projectDocuments: projectDocuments?.data ?? [],
+  };
+});
 export const memberFoundation = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const db = context.supabase;
   const results = await Promise.all([
