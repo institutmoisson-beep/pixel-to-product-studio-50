@@ -2,6 +2,7 @@ import { describe,it,expect } from 'vitest';
 import { managesFoyer,reviewsCreation,type Assignment } from '@/lib/community-scope';
 import { creationSchema, meetingSchema, reportSchema } from '@/lib/community-validation';
 import { countPresentAttendees } from '@/lib/meeting-utils';
+import { solidarityRequestSchema, opportunitySchema, projectSchema } from '@/lib/phase3-validation';
 const foyer={id:'foyer-bouake',country_id:'cote-ivoire',region_id:'gbeke'};
 const assignment=(role:string,scope:Partial<Assignment>={}):Assignment=>({user_id:'responsable',role,country_id:null,region_id:null,foyer_id:null,...scope});
 describe('Périmètres des Moissonneurs',()=>{
@@ -20,4 +21,9 @@ describe('Rencontres et rapports',()=>{
  it('une rencontre refuse une date invalide',()=>{expect(meetingSchema.safeParse({...validMeeting,meeting_date:'date-invalide'}).success).toBe(false);});
  it('un compte rendu refuse des effectifs négatifs et conserve les effectifs saisis',()=>{const report={summary:'Compte rendu complet de la rencontre.',decisions:'',action_items:'',commitments_followup:'',present_members_count:7,guests_count:2};expect(reportSchema.safeParse(report).success).toBe(true);expect(reportSchema.safeParse({...report,present_members_count:-7}).success).toBe(false);});
  it('les effectifs du compte rendu comptent uniquement les présents de la rencontre',()=>{const rows=[{meeting_id:'cible',attendee_type:'member',status:'present'},{meeting_id:'cible',attendee_type:'member',status:'present'},{meeting_id:'cible',attendee_type:'member',status:'absent'},{meeting_id:'cible',attendee_type:'guest',status:'present'},{meeting_id:'autre',attendee_type:'guest',status:'present'}];expect(countPresentAttendees(rows,'cible')).toEqual({presentMembers:2,presentGuests:1});});
+});
+describe('Phase 3 : solidarité, opportunités et projets',()=>{
+ it('une demande de solidarité protège l’identité par défaut et exige un intitulé et une description',()=>{const res=solidarityRequestSchema.safeParse({category:'orientation',title:'Besoin de mentorat',description:'Recherche un mentor pour lancer une petite activité agricole.'});expect(res.success).toBe(true);if(res.success)expect(res.data.allow_public_identity).toBe(false);expect(solidarityRequestSchema.safeParse({category:'orientation',title:'A',description:'Court'}).success).toBe(false);});
+ it('une opportunité valide la date limite au format AAAA-MM-JJ et exige pays et ville',()=>{const base={opportunity_type:'job',category:'agriculture',title:'Technicien agricole',description:'Accompagnement des exploitations partenaires à Bouaké.',country:'Côte d’Ivoire',city:'Bouaké',deadline:'2026-12-31'};expect(opportunitySchema.safeParse(base).success).toBe(true);expect(opportunitySchema.safeParse({...base,deadline:'31/12/2026'}).success).toBe(false);expect(opportunitySchema.safeParse({...base,city:''}).success).toBe(false);});
+ it('un projet de foyer exige un foyer valide et un statut reconnu',()=>{const base={foyer_id:'11111111-1111-4111-8111-111111111111',name:'Coopérative maraîchère',presentation:'Initiative collective des membres du foyer pilote pour la production locale.'};expect(projectSchema.safeParse(base).success).toBe(true);expect(projectSchema.safeParse({...base,foyer_id:'invalide'}).success).toBe(false);expect(projectSchema.safeParse({...base,status:'inconnu'}).success).toBe(false);});
 });

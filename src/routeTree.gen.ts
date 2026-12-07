@@ -22,9 +22,12 @@ import { Route as AuthenticatedAdministrationRouteImport } from './routes/_authe
 import { Route as AuthenticatedCreerFoyerRouteImport } from './routes/_authenticated/creer-foyer'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
+import { Route as AuthenticatedOpportunitesRouteImport } from './routes/_authenticated/opportunites'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as AuthenticatedProjetsRouteImport } from './routes/_authenticated/projets'
 import { Route as AuthenticatedRapportsRouteImport } from './routes/_authenticated/rapports'
 import { Route as AuthenticatedRencontresRouteImport } from './routes/_authenticated/rencontres'
+import { Route as AuthenticatedSolidariteRouteImport } from './routes/_authenticated/solidarite'
 import { Route as FoyersIndexRouteImport } from './routes/foyers.index'
 import { Route as FoyersIdRouteImport } from './routes/foyers.$id'
 
@@ -93,9 +96,20 @@ const AuthenticatedJournalRoute = AuthenticatedJournalRouteImport.update({
   path: '/journal',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedOpportunitesRoute =
+  AuthenticatedOpportunitesRouteImport.update({
+    id: '/opportunites',
+    path: '/opportunites',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   id: '/profil',
   path: '/profil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProjetsRoute = AuthenticatedProjetsRouteImport.update({
+  id: '/projets',
+  path: '/projets',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedRapportsRoute = AuthenticatedRapportsRouteImport.update({
@@ -106,6 +120,11 @@ const AuthenticatedRapportsRoute = AuthenticatedRapportsRouteImport.update({
 const AuthenticatedRencontresRoute = AuthenticatedRencontresRouteImport.update({
   id: '/rencontres',
   path: '/rencontres',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSolidariteRoute = AuthenticatedSolidariteRouteImport.update({
+  id: '/solidarite',
+  path: '/solidarite',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const FoyersIndexRoute = FoyersIndexRouteImport.update({
@@ -132,9 +151,12 @@ export interface FileRoutesByFullPath {
   '/creer-foyer': typeof AuthenticatedCreerFoyerRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/journal': typeof AuthenticatedJournalRoute
+  '/opportunites': typeof AuthenticatedOpportunitesRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/projets': typeof AuthenticatedProjetsRoute
   '/rapports': typeof AuthenticatedRapportsRoute
   '/rencontres': typeof AuthenticatedRencontresRoute
+  '/solidarite': typeof AuthenticatedSolidariteRoute
   '/foyers/$id': typeof FoyersIdRoute
   '/foyers/': typeof FoyersIndexRoute
 }
@@ -150,9 +172,12 @@ export interface FileRoutesByTo {
   '/creer-foyer': typeof AuthenticatedCreerFoyerRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/journal': typeof AuthenticatedJournalRoute
+  '/opportunites': typeof AuthenticatedOpportunitesRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/projets': typeof AuthenticatedProjetsRoute
   '/rapports': typeof AuthenticatedRapportsRoute
   '/rencontres': typeof AuthenticatedRencontresRoute
+  '/solidarite': typeof AuthenticatedSolidariteRoute
   '/foyers/$id': typeof FoyersIdRoute
   '/foyers': typeof FoyersIndexRoute
 }
@@ -171,9 +196,12 @@ export interface FileRoutesById {
   '/_authenticated/creer-foyer': typeof AuthenticatedCreerFoyerRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/journal': typeof AuthenticatedJournalRoute
+  '/_authenticated/opportunites': typeof AuthenticatedOpportunitesRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/_authenticated/projets': typeof AuthenticatedProjetsRoute
   '/_authenticated/rapports': typeof AuthenticatedRapportsRoute
   '/_authenticated/rencontres': typeof AuthenticatedRencontresRoute
+  '/_authenticated/solidarite': typeof AuthenticatedSolidariteRoute
   '/foyers/$id': typeof FoyersIdRoute
   '/foyers/': typeof FoyersIndexRoute
 }
@@ -192,9 +220,12 @@ export interface FileRouteTypes {
     | '/creer-foyer'
     | '/dashboard'
     | '/journal'
+    | '/opportunites'
     | '/profil'
+    | '/projets'
     | '/rapports'
     | '/rencontres'
+    | '/solidarite'
     | '/foyers/$id'
     | '/foyers/'
   fileRoutesByTo: FileRoutesByTo
@@ -210,9 +241,12 @@ export interface FileRouteTypes {
     | '/creer-foyer'
     | '/dashboard'
     | '/journal'
+    | '/opportunites'
     | '/profil'
+    | '/projets'
     | '/rapports'
     | '/rencontres'
+    | '/solidarite'
     | '/foyers/$id'
     | '/foyers'
   id:
@@ -230,9 +264,12 @@ export interface FileRouteTypes {
     | '/_authenticated/creer-foyer'
     | '/_authenticated/dashboard'
     | '/_authenticated/journal'
+    | '/_authenticated/opportunites'
     | '/_authenticated/profil'
+    | '/_authenticated/projets'
     | '/_authenticated/rapports'
     | '/_authenticated/rencontres'
+    | '/_authenticated/solidarite'
     | '/foyers/$id'
     | '/foyers/'
   fileRoutesById: FileRoutesById
@@ -342,11 +379,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedJournalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/opportunites': {
+      id: '/_authenticated/opportunites'
+      path: '/opportunites'
+      fullPath: '/opportunites'
+      preLoaderRoute: typeof AuthenticatedOpportunitesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/profil': {
       id: '/_authenticated/profil'
       path: '/profil'
       fullPath: '/profil'
       preLoaderRoute: typeof AuthenticatedProfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/projets': {
+      id: '/_authenticated/projets'
+      path: '/projets'
+      fullPath: '/projets'
+      preLoaderRoute: typeof AuthenticatedProjetsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/rapports': {
@@ -361,6 +412,13 @@ declare module '@tanstack/react-router' {
       path: '/rencontres'
       fullPath: '/rencontres'
       preLoaderRoute: typeof AuthenticatedRencontresRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/solidarite': {
+      id: '/_authenticated/solidarite'
+      path: '/solidarite'
+      fullPath: '/solidarite'
+      preLoaderRoute: typeof AuthenticatedSolidariteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/foyers/': {
@@ -385,9 +443,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCreerFoyerRoute: typeof AuthenticatedCreerFoyerRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
+  AuthenticatedOpportunitesRoute: typeof AuthenticatedOpportunitesRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedProjetsRoute: typeof AuthenticatedProjetsRoute
   AuthenticatedRapportsRoute: typeof AuthenticatedRapportsRoute
   AuthenticatedRencontresRoute: typeof AuthenticatedRencontresRoute
+  AuthenticatedSolidariteRoute: typeof AuthenticatedSolidariteRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -395,9 +456,12 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCreerFoyerRoute: AuthenticatedCreerFoyerRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedJournalRoute: AuthenticatedJournalRoute,
+  AuthenticatedOpportunitesRoute: AuthenticatedOpportunitesRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedProjetsRoute: AuthenticatedProjetsRoute,
   AuthenticatedRapportsRoute: AuthenticatedRapportsRoute,
   AuthenticatedRencontresRoute: AuthenticatedRencontresRoute,
+  AuthenticatedSolidariteRoute: AuthenticatedSolidariteRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
