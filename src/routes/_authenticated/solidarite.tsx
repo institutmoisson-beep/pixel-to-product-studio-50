@@ -158,9 +158,9 @@ function Solidarite() {
     });
     if (ins.error) { setError(ins.error.message); setBusy(false); return; }
     if (selectedCanManage && (parsed.data.status_after || parsed.data.coordinator_name)) {
-      const patch: Record<string, string | null> = {};
-      if (parsed.data.status_after) patch['status'] = parsed.data.status_after;
-      if (parsed.data.coordinator_name) { patch['coordinator_name'] = parsed.data.coordinator_name; patch['coordinator_id'] = memberData.userId; }
+      const patch: { status?: string; coordinator_name?: string; coordinator_id?: string | null } = {};
+      if (parsed.data.status_after) patch.status = parsed.data.status_after;
+      if (parsed.data.coordinator_name) { patch.coordinator_name = parsed.data.coordinator_name; patch.coordinator_id = memberData.userId; }
       const upd = await supabase.from('solidarity_requests').update(patch).eq('id', selected.id);
       if (upd.error) { setError(upd.error.message); setBusy(false); return; }
     }
